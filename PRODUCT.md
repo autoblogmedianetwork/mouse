@@ -8,16 +8,27 @@ web
 
 ## Users
 
-**Tertutup (perlu konfirmasi).** Bukti repo menyebut "dashboard pribadi"
-(README) dan kode menyiapkan multi-pengguna (auth Supabase, RLS per pemilik di
-setiap tabel). Kesimpulan kerja: **satu pengguna — pemilik akun sendiri**,
-seorang afiliator pemula di Indonesia yang mengelola konten Threads untuk
-produk Shopee Affiliate, bekerja dari browser di laptop atau HP, tanpa tim dan
-tanpa editor.
+**Satu pengguna: pemilik aplikasi.** Dikonfirmasi 28 Nov 2026 — Heaviliate
+adalah alat pribadi, bukan produk berlangganan.
 
-Konsekuensi yang dipakai sampai ada koreksi: tidak ada onboarding untuk orang
-asing, tidak ada billing, tidak ada dukungan multi-akun. Auth ada untuk
-melindungi data, bukan untuk melayani banyak pelanggan.
+Seorang afiliator pemula di Indonesia yang mengelola konten Threads untuk produk
+Shopee Affiliate. Bekerja dari browser di laptop atau HP, sambil lalu di sela
+pekerjaan lain, tanpa tim dan tanpa editor. Pengalaman menulis iklan berbayar:
+nol sampai sedikit. Karena itu istilah teknis harus diterjemahkan dan angka
+bawaan harus diberi konteks, bukan dibiarkan telanjang.
+
+Konsekuensi yang mengikat:
+
+- Tidak ada onboarding untuk orang asing, tidak ada billing, tidak ada
+  multi-akun, tidak ada dukungan pelanggan.
+- Auth Supabase dan RLS ada untuk melindungi data pribadi, bukan untuk melayani
+  banyak pengguna.
+- Fitur **boleh** mengasumsikan konteks yang sudah diketahui (produk yang sama,
+  alur yang sama), tetapi **tidak boleh** mengasumsikan ingatan: pemiliknya
+  sering kembali setelah berhari-hari dan harus langsung tahu sedang di mana.
+- Satu-satunya pengguna yang akan menilai hasilnya adalah orang yang sama yang
+  menulis kodenya, jadi kebagusan antarmuka harus dibuktikan di layar, bukan
+  diasumsikan dari kode.
 
 ## Product Purpose
 
