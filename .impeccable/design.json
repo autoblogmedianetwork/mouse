@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T17:05:00Z",
+  "title": "Design System: Heaviliate",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas Hangat",
+        "canonical": "#fafaf9",
+        "purpose": "Latar halaman; sedikit di bawah putih supaya kartu putih punya tepi.",
+        "tonalRamp": ["#fafaf9", "#f5f5f4", "#e7e5e4", "#d6d3d1"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1c1917",
+        "purpose": "Seluruh teks utama dan garis bingkai kartu 2px.",
+        "tonalRamp": ["#1c1917", "#292524", "#3f3a36", "#57534e"]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Oranye Sinyal",
+        "canonical": "#ea580c",
+        "purpose": "Satu-satunya warna aksi: tombol primer, fokus, batas panel penekanan.",
+        "tonalRamp": ["#c2410c", "#ea580c", "#f97316", "#fb923c"]
+      },
+      "caution": {
+        "role": "secondary",
+        "displayName": "Kuning Peringatan",
+        "canonical": "#b45309",
+        "purpose": "Peringatan yang tidak menghalangi: aturan kepatuhan, konfirmasi menimpa.",
+        "tonalRamp": ["#b45309", "#fbbf24"]
+      },
+      "status-failed": {
+        "role": "tertiary",
+        "displayName": "Merah Gagal",
+        "canonical": "#dc2626",
+        "purpose": "Hanya untuk kegagalan dan pelanggaran yang memblokir, bukan untuk informasi.",
+        "tonalRamp": ["#dc2626", "#f87171"]
+      }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Hero", "purpose": "Judul halaman masuk dan angka besar yang berdiri sendiri." },
+      "judul": { "displayName": "Judul", "purpose": "Judul blok besar dan nama halaman di dalam konten." },
+      "isi": { "displayName": "Isi", "purpose": "Judul kartu dan ayat hasil AI." },
+      "badan": { "displayName": "Badan", "purpose": "Default untuk hampir semua teks antarmuka." },
+      "meta": { "displayName": "Meta", "purpose": "Keterangan, stempel waktu, teks bantu." },
+      "mikro": { "displayName": "Mikro", "purpose": "Hanya angka tabular di tabel rapat." },
+      "label": { "displayName": "Label Mono", "purpose": "Label kolom, kelompok menu, penanda bagian; selalu kapital." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "warna",
+        "value": "transition-colors",
+        "purpose": "Satu-satunya transisi yang dipakai: perubahan warna saat hover. Tidak ada animasi masuk, geser, atau skala."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "borders": [
+      { "name": "bingkai-blok", "value": "2px solid var(--foreground)", "purpose": "Bingkai kartu dan panel." },
+      { "name": "pemisah-dalam", "value": "1px solid var(--surface-border)", "purpose": "Garis di dalam kartu, garis tabel." },
+      { "name": "bingkai-sinyal", "value": "2px solid var(--primary)", "purpose": "Kartu penekanan (nada aksen)." }
+    ],
+    "radii": [
+      { "name": "chrome", "value": "0px", "purpose": "Seluruh permukaan chrome. Pengecualian sah: avatar dan mockup Threads." }
+    ],
+    "touchTargets": [
+      { "name": "sentuh", "value": "44px", "purpose": "Tinggi tombol di layar sentuh (h-11)." },
+      { "name": "desktop", "value": "36px", "purpose": "Tinggi tombol di desktop (sm:h-9)." }
+    ],
+    "narrative": {
+      "northStar": "Swiss Industrial Print",
+      "source": "docs/adr/0009 (bahasa visual) dan docs/adr/0013 (token + larangan)",
+      "rules": [
+        "The One Signal Rule — oranye hanya untuk tindakan yang mengubah keadaan.",
+        "The Status Is Not Decoration Rule — merah berarti gagal, kuning berarti peringatan.",
+        "The Two Line Weights Rule — 2px bingkai, 1px pemisah, tidak ada 3px.",
+        "The Two Trackings Rule — hanya 0.08em dan 0.06em.",
+        "The Capitals Belong to Machines Rule — kapital hanya untuk label mono."
+      ],
+      "dos": [
+        "Pakai token teks (isi/badan/meta/mikro) dan tracking (meta/badge).",
+        "Angka tabular di tabel dan hasil hitungan.",
+        "Satu aksi oranye per layar."
+      ],
+      "donts": [
+        "Jangan memakai rounded-* di chrome.",
+        "Jangan memakai box-shadow.",
+        "Jangan memakai emoji di judul bagian.",
+        "Jangan memakai palet Tailwind mentah alih-alih token status.",
+        "Jangan memakai merah untuk informasi."
+      ]
+    }
+  }
+}

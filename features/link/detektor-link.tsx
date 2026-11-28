@@ -41,7 +41,7 @@ export function DetektorLink() {
             </p>
           ) : null}
           {hasil.masalah.map((m) => (
-            <p key={m} className="text-destructive">
+            <p key={m} className="text-status-failed">
               ⚠ {m}
             </p>
           ))}

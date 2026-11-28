@@ -137,7 +137,7 @@ export function ModalTambahAkun({
 
           <div>
             <label htmlFor="modal-username" className="mb-1 block text-meta font-semibold uppercase tracking-meta text-muted-foreground">
-              Username / Handle Threads <span className="text-destructive">*</span>
+              Username / Handle Threads <span className="text-status-failed">*</span>
             </label>
             <input
               id="modal-username"

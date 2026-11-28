@@ -64,7 +64,7 @@ export function CadangkanData() {
         <button
           type="button"
           onClick={unduh}
-          className="rounded-md bg-primary px-4 py-2 text-badan font-medium text-primary-foreground hover:opacity-90"
+          className="bg-primary px-4 py-2 text-badan font-medium text-primary-foreground hover:opacity-90"
         >
           Unduh cadangan
         </button>
@@ -72,7 +72,7 @@ export function CadangkanData() {
           <button
             type="button"
             onClick={() => inputBerkas.current?.click()}
-            className="rounded-md border border-destructive bg-destructive/10 px-4 py-2 text-badan font-medium text-destructive"
+            className="border border-status-failed bg-status-failed/10 px-4 py-2 text-badan font-medium text-status-failed"
           >
             Ya, pulihkan sekarang
           </button>
@@ -83,7 +83,7 @@ export function CadangkanData() {
               setMenungguKonfirmasi(true);
               inputBerkas.current?.click();
             }}
-            className="rounded-md border border-surface-border px-4 py-2 text-badan font-medium hover:bg-muted"
+            className="border border-surface-border px-4 py-2 text-badan font-medium hover:bg-muted"
           >
             Pulihkan dari berkas
           </button>
@@ -97,7 +97,7 @@ export function CadangkanData() {
         />
       </div>
       {menungguKonfirmasi ? (
-        <p className="mt-2 text-meta text-destructive">
+        <p className="mt-2 text-meta text-status-failed">
           Pemulihan akan MENIMPA data dengan isi berkas cadangan. Tekan
           &quot;Ya, pulihkan sekarang&quot; setelah memilih berkas untuk lanjut.
         </p>
