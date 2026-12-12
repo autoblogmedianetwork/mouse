@@ -48,6 +48,45 @@ UI Shorts menutupi gambar. Taruh semua teks di dalam kotak ini:
 Di bawah 380 px ada judul, tombol like/komentar, dan nama channel. Di atas
 150 px ada bilah pencarian. Teks di zona itu akan tertutup.
 
+## Bisa diposting ke mana saja
+
+Satu berkas **1080 × 1920, 30 fps, 25–55 detik** bisa dipakai ulang di semua
+platform vertikal. Tidak perlu diekspor ulang.
+
+| Platform | Bisa | Yang perlu diperhatikan |
+|---|---|---|
+| YouTube Shorts | Ya | Jalur utama; unggah langsung dari YouTube Create |
+| Instagram Reels | Ya | Tombol like/komentar menutupi **sisi kanan**; jangan taruh teks di 120 px kanan |
+| Facebook Reels | Ya | Afiliasi lewat **Halaman**, bukan profil pribadi (pasal 2.7 T&C Shopee) |
+| TikTok | Ya | Tombol di kanan + deskripsi bawah; teks aman di tengah |
+| Shopee Video | Ya | Diunggah dari aplikasi Shopee; komisi lewat program Shopee Video, bukan tautan bio |
+| WhatsApp Status | Ya | Aman, tapi jangan blast ke banyak grup (pasal 6.3o) |
+
+### Jebakan utama: musik
+
+Pustaka musik YouTube Create dijanjikan bebas royalti **untuk YouTube**. Untuk
+platform lain janji itu tidak berlaku, dan musik adalah penyebab paling umum
+video dibisukan atau diturunkan.
+
+Aturannya:
+
+- Musik dari pustaka **YouTube Create** → hanya untuk YouTube.
+- Untuk Instagram, Facebook, TikTok, Shopee Video → pakai **pustaka audio
+  platform itu sendiri**, atau trek dengan lisensi yang jelas untuk komersial.
+- Paling aman: **suara asli + voiceover + efek suara** tanpa musik. Video
+  affiliate jarang butuh musik; yang menjual adalah ucapan dan wajah.
+
+### Area aman yang berlaku untuk semua
+
+Angka 150 px atas dan 380 px bawah dari panduan ini sudah mengambil yang paling
+ketat. Tambahan satu aturan: **jangan menaruh teks di 120 px sisi kanan**,
+karena di Reels dan TikTok ada tombol like/komentar/ bagi.
+
+### Tanda materi promosi
+
+`#publi` wajib di deskripsi setiap platform, bukan hanya di YouTube. Satu video
+diunggah ke lima tempat berarti lima kali menuliskan tanda itu.
+
 ## Rekam: wajah kamu adalah bahannya
 
 Saya tidak bisa membuat wajahmu, dan tidak boleh — wajah palsu buatan AI untuk

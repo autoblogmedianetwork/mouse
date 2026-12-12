@@ -415,6 +415,13 @@ export function NaskahYtCreate() {
             ) : null}
           </div>
 
+          <p className="text-meta text-muted-foreground">
+            Satu berkas 9:16 ini bisa dipakai ulang di Shorts, Reels, Facebook, TikTok, dan Shopee
+            Video. Dua hal yang sering merusak: musik dari pustaka YouTube Create hanya dijanjikan
+            bebas royalti untuk YouTube (di platform lain pakai audio platform itu sendiri), dan
+            jangan menaruh teks di 120 px sisi kanan karena tertutup tombol like/komentar.
+          </p>
+
           {naskah.hook_alternatif?.length ? (
             <div>
               <p className="text-meta font-medium">Pembuka lain untuk diuji</p>
