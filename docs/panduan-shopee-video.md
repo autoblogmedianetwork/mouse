@@ -26,6 +26,38 @@ Contoh pada produk Rp150.000 sesuai skema resmi:
 3. Naik ke Golden Tick bernilai lebih besar daripada menambah jumlah video,
    karena lapis kedua hanya terbuka di sana.
 
+## Langkah posting dari HP (Shopee Video)
+
+Prasyarat: akun Shopee Affiliate sudah aktif. Tanpa itu tombol **Tambah Produk**
+tidak akan muncul, dan video tidak akan menghasilkan komisi.
+
+1. **Siapkan berkasnya.** Dari YouTube Create, ekspor 1080 × 1920 lalu simpan ke
+   galeri. Pastikan tidak ada watermark aplikasi lain.
+2. **Buka aplikasi Shopee**, masuk ke tab **Shopee Video**.
+3. Ketuk ikon **+** di tab itu. Pilih **Rekam** kalau mau merekam langsung, atau
+   pilih videonya dari **galeri**.
+4. Durasi minimal **3 detik**. Bisa juga slideshow sampai **15 foto** kalau
+   videonya panjang atau kamu ingin versi cepat.
+5. Kalau perlu dipotong, ketuk ikon **Potong**, atur, lalu **Lanjutkan**.
+6. Ketuk **Tambah Produk**, lalu pilih produk yang **benar-benar tampil** di
+   video. Maksimal **6 produk** per video.
+7. Tulis keterangan: nama produk + satu alasan singkat kenapa kamu
+   merekomendasikannya.
+8. Ketuk **Posting**.
+
+Catatan: letak ikon bisa sedikit berbeda antar versi aplikasi Shopee. Kalau
+**Tambah Produk** tidak muncul, yang salah biasanya status affiliate belum aktif
+atau produknya tidak memenuhi syarat (bukan dari Mall, Supermarket, Star+, atau
+Star Seller, atau produk digital).
+
+### Sesudah posting
+
+- Buka **Shopee Affiliate → Laporan** beberapa hari kemudian untuk melihat klik
+  dan pesanan per video.
+- Komisi masuk ke laporan yang sama dengan komisi affiliate lain, dibayar
+  mingguan setelah lolos validasi.
+- Video yang nol klik setelah 3–4 hari: ganti sudutnya, jangan diulang sama.
+
 ## Enam trik yang paling berdampak
 
 ### 1. Pilih produk dari labelnya, bukan dari popularitasnya
