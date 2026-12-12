@@ -24,9 +24,12 @@
   /* Status colors (UI-Spec 6): abu draft, hijau siap, biru terjadwal, 
      hijau tua terkirim, merah gagal */
   --status-draft: #78716c;
-  --status-ready: #16a34a;
+  /* ready digelapkan dari #16a34a (kontras 3.30:1) ke #15803d (5.02:1):
+     token ini dipakai sebagai TEKS kecil (skor, "Lulus", "Lanjutkan"), bukan
+     hanya titik status. status-sent dinaikkan agar tetap berbeda. */
+  --status-ready: #15803d;
   --status-scheduled: #2563eb;
-  --status-sent: #15803d;
+  --status-sent: #166534;
   --status-failed: #dc2626;
 
   /* Warning banners (ADR 0013). Replaces the two different amber recipes

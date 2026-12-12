@@ -12,9 +12,9 @@ colors:
   quiet: "#f5f5f4"
   quiet-ink: "#57534e"
   status-draft: "#78716c"
-  status-ready: "#16a34a"
+  status-ready: "#15803d"
   status-scheduled: "#2563eb"
-  status-sent: "#15803d"
+  status-sent: "#166534"
   status-failed: "#dc2626"
   caution: "#b45309"
 typography:

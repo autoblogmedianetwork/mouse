@@ -25,7 +25,7 @@ const rupiah = (nilai: number): string =>
 
 /* ------------------------------------------------------------------ kalkulator -- */
 
-export function BagianKalkulator() {
+function BagianKalkulator() {
   const [params, setParams] = useState<IklanParams>({ commission: 5, cpc: 2000, budget: 200000 });
 
   // Dihitung saat diketik. Kalau angkanya belum masuk akal, yang tampil adalah
@@ -86,7 +86,7 @@ export function BagianKalkulator() {
       </div>
 
       {hasil.ok ? (
-        <div className="mt-4 space-y-3 border-t border-surface-border pt-4">
+        <div className="mt-4 space-y-3 border-t border-surface-border pt-4" aria-live="polite">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="border border-surface-border p-3">
               <p className="text-meta uppercase tracking-badge text-muted-foreground">
@@ -145,7 +145,7 @@ function teksVarian(v: VarianIklan): string {
   return `${v.judul}\n\n${v.isi}\n\nTombol: ${v.cta}`;
 }
 
-export function GeneratorIklanMeta() {
+function GeneratorIklanMeta() {
   const [produk, setProduk] = useState("");
   const [harga, setHarga] = useState("");
   const [komisi, setKomisi] = useState("5");
