@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { AlurVideo } from "@/features/video/alur-video";
+import { NaskahYtCreate } from "@/features/video/naskah-ytcreate";
 import { wajibSesiHalaman } from "@/lib/supabase/server";
 import { TabMenuOtomatis } from "@/components/tab-menu-otomatis";
 
@@ -13,8 +14,10 @@ export default async function VideoPage() {
       <TabMenuOtomatis />
       <PageHeader
         title="Buat video"
-        description="Storyboard dibuat ChatGPT, video dibuat di Google Flow. Aplikasi hanya menyusun prompt dan memeriksa JSON — tanpa panggilan AI dan tanpa upload."
+        description="Dua jalur: naskah untuk YouTube Create di HP (dengan foto wajah dan produk sebagai referensi), atau storyboard untuk Google Flow. Aplikasi hanya menyusun prompt dan memeriksa JSON — tanpa panggilan AI dan tanpa upload."
       />
+      {/* Jalur HP: naskah + referensi wajah/produk, diedit di YouTube Create. */}
+      <NaskahYtCreate />
       <AlurVideo />
     </div>
   );
