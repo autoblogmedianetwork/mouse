@@ -16,7 +16,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/card";
 import { cn } from "@/lib/utils";
-import { muatProduk, type ProdukRingkas } from "@/lib/produk/store";
+import { type ProdukRingkas } from "@/lib/produk/store";
+import { muatProdukDuaRak, produkDrafAktif } from "@/lib/produk/dua-rak";
 import {
   ALAT_VIDEO,
   BATAS_KARAKTER_YT_CREATE,
@@ -63,6 +64,7 @@ function TombolSalin({ teks, label = "Salin prompt" }: { teks: string; label?: s
 export function PisahAlatVideo() {
   const [daftarProduk, setDaftarProduk] = useState<ProdukRingkas[]>([]);
   const [idTerpilih, setIdTerpilih] = useState<string>("");
+  const [idDraf, setIdDraf] = useState<string>("");
   const [mode, setMode] = useState<"katalog" | "manual">("katalog");
   const [alat, setAlat] = useState<AlatVideo>("chatgpt");
 
@@ -75,8 +77,10 @@ export function PisahAlatVideo() {
   const [jumlahFoto, setJumlahFoto] = useState(2);
 
   useEffect(() => {
-    const tersedia = produkBisaDipilih(muatProduk());
+    // Dua rak (ux-flow STORY-015): produk draf aktif + katalog, draf lebih dulu.
+    const tersedia = produkBisaDipilih(muatProdukDuaRak());
     setDaftarProduk(tersedia);
+    setIdDraf(produkDrafAktif()?.id ?? "");
     if (tersedia.length === 0) setMode("manual");
   }, []);
 
@@ -162,13 +166,14 @@ export function PisahAlatVideo() {
                   {nama}
                   {p.harga ? ` — ${p.harga}` : ""}
                   {p.nama_toko ? ` (${p.nama_toko})` : ""}
+                  {p.id === idDraf ? " — dari draf, belum di katalog" : ""}
                 </option>
               );
             })}
           </select>
           {idTerpilih ? (
             <p className="mt-1 text-meta text-muted-foreground">
-              Terisi otomatis dari katalog. Kolom di bawah masih bisa kamu ubah.
+              Terisi otomatis dari katalog atau draf. Kolom di bawah masih bisa kamu ubah.
             </p>
           ) : null}
         </div>
