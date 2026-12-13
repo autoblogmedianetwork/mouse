@@ -68,7 +68,9 @@ export type HasilSusun =
   | { ok: true; json: string; jumlahScene: number; jumlahFoto: number; namaBerkas: string }
   | { ok: false; galat: string };
 
-function pecahBaris(teks: string): string[] {
+function pecahBaris(teks?: string): string[] {
+  // Data lama di localStorage bisa tidak punya field ini sama sekali.
+  if (typeof teks !== "string") return [];
   return teks
     .split("\n")
     .map((b) => b.trim())
@@ -98,7 +100,7 @@ function namaBerkas(namaProduk: string): string {
  * berbahasa Indonesia supaya bisa langsung ditampilkan di UI.
  */
 export function susunBahanSlideshow(masukan: MasukanSlideshow): HasilSusun {
-  const nama = masukan.namaProduk.trim();
+  const nama = (masukan.namaProduk ?? "").trim();
   if (!nama) return { ok: false, galat: "Isi nama produk dulu di bagian Data produk." };
 
   const barisNaskah = pecahBaris(masukan.naskah);

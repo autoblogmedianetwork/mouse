@@ -98,3 +98,26 @@ describe("susunBahanSlideshow", () => {
     ).toBe(false);
   });
 });
+
+describe("data lama tanpa field baru", () => {
+  // Regresi: draf dari versi sebelumnya tidak punya naskah/fotoUrls, dan
+  // dulu ini melempar "Cannot read properties of undefined (reading 'split')".
+  const lama = {
+    namaProduk: "Rak dapur",
+    hargaTampil: "Rp 89.000",
+    urlAffiliate: "",
+    suara: "id-ID-ArdiNeural",
+  } as unknown as Parameters<typeof susunBahanSlideshow>[0];
+
+  it("tidak melempar galat, hanya menolak dengan pesan", () => {
+    const hasil = susunBahanSlideshow(lama);
+    expect(hasil.ok).toBe(false);
+    if (!hasil.ok) expect(hasil.galat).toMatch(/Naskah masih kosong/i);
+  });
+
+  it("nama produk kosong pun tidak melempar galat", () => {
+    const hasil = susunBahanSlideshow({ ...lama, namaProduk: undefined as unknown as string });
+    expect(hasil.ok).toBe(false);
+    if (!hasil.ok) expect(hasil.galat).toMatch(/nama produk/i);
+  });
+});
