@@ -8,7 +8,11 @@
  * - masalah yang perlu diperhatikan sebelum link dipakai di konten
  */
 
-import { deteksiMarketplaceLink, ATURAN_MARKETPLACE, type MarketplaceProduk } from "@/lib/affiliate/rules";
+import {
+  deteksiLinkAfiliasi as deteksiSumberLink,
+  deteksiMarketplaceLink,
+  type MarketplaceProduk,
+} from "@/lib/affiliate/rules";
 
 export interface HasilDeteksiLink {
   ok: boolean;
@@ -66,7 +70,8 @@ export function deteksiLinkAfiliasi(url: string): HasilDeteksiLink {
   }
 
   const marketplace = deteksiMarketplaceLink(teks);
-  const label = marketplace ? ATURAN_MARKETPLACE[marketplace].label : "";
+  // Label spesifik (mis. "Involve Asia") lebih berguna daripada jenisnya.
+  const label = deteksiSumberLink(teks)?.label ?? "";
 
   const tracking = [...parsed.searchParams.keys()].filter((k) =>
     PARAM_TRACKING.includes(k.toLowerCase()),

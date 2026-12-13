@@ -217,7 +217,10 @@ export function TahapPreview({
               batas={batasKarakter}
             />
             <UjiPsikologi statuses={kontenAktif?.statuses ?? []} />
-            <PeriksaKepatuhan statuses={kontenAktif?.statuses ?? []} />
+            <PeriksaKepatuhan
+              statuses={kontenAktif?.statuses ?? []}
+              link={draft.produk?.url_referensi || undefined}
+            />
             <ChecklistGate
               nilai={draft.checklist}
               onChange={(id: ChecklistId, checked: boolean) =>

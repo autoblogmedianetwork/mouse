@@ -15,6 +15,7 @@
  *
  * Semua pemeriksaan murni teks: tanpa AI, tanpa jaringan, jalan offline.
  */
+import { deteksiMarketplaceLink } from "@/lib/affiliate/rules";
 import { PANDUAN_SUB_ID } from "@/lib/performa/panduan-sub-id";
 
 export type TingkatTemuan = "blokir" | "peringatan";
@@ -48,11 +49,19 @@ interface Aturan {
   pesan: string;
   /** Aturan ini hanya berlaku pada konteks tertentu. */
   hanya?: KonteksKonten;
+  /**
+   * Asal aturan. "semua" berlaku untuk semua link afiliasi; "shopee" hanya
+   * untuk konten yang menautkan Shopee (pasal 2.7, 6.3h, 6.3q). Tanpa penanda
+   * ini, pemilik link Lazada/Blibli/jaringan afiliasi akan kena aturan yang
+   * bukan miliknya.
+   */
+  sumber?: "semua" | "shopee";
 }
 
 const ATURAN: readonly Aturan[] = [
   {
     id: "merek-marketplace",
+    sumber: "shopee",
     label: "Menyebut merek marketplace",
     tingkat: "blokir",
     pola: /\b(shopee|shopeePay|tokopedia|lazada|blibli|tiktok\s?shop|bukalapak)\b/i,
@@ -68,6 +77,7 @@ const ATURAN: readonly Aturan[] = [
   },
   {
     id: "meniru-identitas",
+    sumber: "shopee",
     label: "Mengaku sebagai pihak resmi",
     tingkat: "blokir",
     pola: /(official\s?(store|shop|resmi))|(akun\s+resmi)|(garansi\s+resmi\s+shopee)|(dari\s+shopee\s+langsung)/i,
@@ -134,6 +144,7 @@ const ATURAN: readonly Aturan[] = [
   },
   {
     id: "kata-kunci-merek",
+    sumber: "shopee",
     label: "Kata kunci merek untuk iklan",
     tingkat: "peringatan",
     pola: /\b(shopee|shopeePay|tokopedia|lazada)\b/i,
@@ -152,11 +163,15 @@ function cuplik(teks: string, pola: RegExp): string {
   return `${mulai > 0 ? "…" : ""}${teks.slice(mulai, akhir).trim()}${akhir < teks.length ? "…" : ""}`;
 }
 
-/** Pengingat yang berlaku untuk semua konten, tidak tergantung teksnya. */
-const CATATAN_TETAP = [
-  "Tempel tautan affiliate apa adanya. Jangan dipendekkan, dibungkus, atau di-redirect (pasal 2.6 dan 6.3o).",
+/** Pengingat yang berlaku untuk semua link afiliasi. */
+const CATATAN_UMUM = [
+  "Tempel tautan affiliate apa adanya. Jangan dipendekkan dengan pemendek umum (bit.ly dan sejenisnya), dibungkus, atau di-redirect.",
   "Materi berbayar wajib bertanda #publi — aturan etika iklan, sekaligus menjaga kepercayaan pembaca.",
-  "Kode pelacak (sub_id) dipasang di pembuat link Shopee, bukan diubah di teks postingan.",
+];
+
+/** Pengingat khusus konten yang menautkan Shopee. */
+const CATATAN_SHOPEE = [
+  "Kode pelacak (sub_id) dipasang di pembuat link Shopee, bukan diubah di teks postingan (pasal 2.6 dan 6.3o).",
 ];
 
 /**
@@ -165,10 +180,16 @@ const CATATAN_TETAP = [
  */
 export function periksaKepatuhan(
   teks: string,
-  opsi: { konteks?: KonteksKonten } = {},
+  opsi: { konteks?: KonteksKonten; link?: string | null } = {},
 ): HasilKepatuhan {
   const bahan = (teks ?? "").trim();
   const konteks = opsi.konteks ?? "organik";
+
+  // Tanpa link, aturan Shopee tetap dipakai (kebiasaan lama, lebih aman).
+  // Begitu link jelas bukan Shopee, aturan khusus Shopee dilepas.
+  const jenisLink = deteksiMarketplaceLink(opsi.link);
+  const aturanShopeeBerlaku = jenisLink === null || jenisLink === "shopee";
+  const catatan = aturanShopeeBerlaku ? [...CATATAN_UMUM, ...CATATAN_SHOPEE] : [...CATATAN_UMUM];
 
   if (bahan === "") {
     return {
@@ -183,7 +204,7 @@ export function periksaKepatuhan(
           cuplikan: "",
         },
       ],
-      catatan: [...CATATAN_TETAP],
+      catatan,
     };
   }
 
@@ -191,6 +212,7 @@ export function periksaKepatuhan(
 
   for (const aturan of ATURAN) {
     if (aturan.hanya && aturan.hanya !== konteks) continue;
+    if (aturan.sumber === "shopee" && !aturanShopeeBerlaku) continue;
 
     if (aturan.id === "tanpa-disclosure") {
       // Aturan terbalik: temuan muncul justru kalau penandanya TIDAK ada.
@@ -224,5 +246,5 @@ export function periksaKepatuhan(
   const peringatan = temuan.length - blokir;
   const skor = Math.max(0, 100 - blokir * 30 - peringatan * 10);
 
-  return { lulus: blokir === 0, skor, temuan, catatan: [...CATATAN_TETAP] };
+  return { lulus: blokir === 0, skor, temuan, catatan };
 }

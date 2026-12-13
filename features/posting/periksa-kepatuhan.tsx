@@ -10,13 +10,22 @@
  */
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { deteksiLinkAfiliasi } from "@/lib/affiliate/rules";
 import { periksaKepatuhan, type KonteksKonten } from "@/lib/kepatuhan/periksa";
 
-export function PeriksaKepatuhan({ statuses }: { statuses: readonly string[] }) {
+export function PeriksaKepatuhan({
+  statuses,
+  link,
+}: {
+  statuses: readonly string[];
+  /** Tautan affiliate konten ini. Menentukan aturan mana yang berlaku. */
+  link?: string;
+}) {
   const [buka, setBuka] = useState(false);
   const [konteks, setKonteks] = useState<KonteksKonten>("organik");
   const teks = statuses.join("\n\n");
-  const hasil = useMemo(() => periksaKepatuhan(teks, { konteks }), [teks, konteks]);
+  const hasil = useMemo(() => periksaKepatuhan(teks, { konteks, link }), [teks, konteks, link]);
+  const sumber = deteksiLinkAfiliasi(link);
 
   if (teks.trim() === "") return null;
 
@@ -34,6 +43,9 @@ export function PeriksaKepatuhan({ statuses }: { statuses: readonly string[] }) 
           Periksa kepatuhan
           <span className="ml-2 font-normal text-muted-foreground">
             {hasil.temuan.length === 0 ? "tidak ada temuan" : `${hasil.temuan.length} temuan`}
+          </span>
+          <span className="ml-2 font-normal text-muted-foreground">
+            {sumber ? `sumber ${sumber.label}` : "sumber belum ada"}
           </span>
         </span>
         <span className="flex items-center gap-2">
