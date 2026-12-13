@@ -23,7 +23,7 @@ export type Langkah = "produk" | "analisis" | "ide" | "generate" | "preview";
 export const LANGKAH_LIST: Array<{ id: Langkah; label: string }> = [
   // Fase 2-B: analisis dan ide tampil jadi satu layar; "ide" tetap ada
   // sebagai state internal supaya logika generate ide tidak berubah.
-  { id: "produk", label: "1. Penawaran" },
+  { id: "produk", label: "1. Produk" },
   { id: "analisis", label: "2. Analisis & ide" },
   { id: "generate", label: "3. Generate" },
   { id: "preview", label: "4. Preview & salin" },

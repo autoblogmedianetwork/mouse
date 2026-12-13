@@ -1,0 +1,18 @@
+▲ Next.js 16.4.3 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.21.16.1:3000
+- Environments: .env.local
+✓ Ready in 4.2s
+✓ Running next.config.ts took 604ms
+
+○ Compiling proxy ...
+○ Compiling /(dashboard)/video/page ...
+ GET /masuk 200 in 7.5s (next.js: 5.1s, proxy.ts: 1011ms, application-code: 1372ms)
+ GET /video 307 in 1069ms (next.js: 245ms, proxy.ts: 49ms, application-code: 776ms)
+○ Compiling /(dashboard)/antrian/page ...
+ GET /antrian 307 in 32.3s (next.js: 28.0s, proxy.ts: 1310ms, application-code: 3.0s)
+○ Compiling /masuk/page ...
+ GET /masuk?tujuan=%2Fantrian 200 in 11.3s (next.js: 6.3s, proxy.ts: 1607ms, application-code: 3.4s)
+○ Compiling /manifest.webmanifest/route ...
+ GET /manifest.webmanifest 200 in 14.6s (next.js: 13.7s, proxy.ts: 368ms, application-code: 520ms)
+ GET /manifest.webmanifest 200 in 882ms (next.js: 42ms, proxy.ts: 741ms, application-code: 99ms)

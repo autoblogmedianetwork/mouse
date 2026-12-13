@@ -4,7 +4,8 @@ import { wajibSesiHalaman } from "@/lib/supabase/server";
 import { TurAwal } from "@/features/onboarding/tur-awal";
 import { RingkasanDashboard } from "./ringkasan-dashboard";
 import { PengingatCadangan } from "@/features/konten/pengingat-cadangan";
-import { PintasanIklan } from "@/features/lab/pintasan-iklan";
+// PintasanIklan ditarik dari dashboard (ux-flow 006): iklan berbayar bukan
+// langkah pemula; alatnya tetap ada di /lab.
 
 export const metadata = { title: "Dashboard" };
 
@@ -18,14 +19,12 @@ export default async function DashboardPage() {
           ragu (temuan critique P1). */}
       <PageHeader
         title="Dashboard"
-        description="Alur kerja dari nol sampai komisi pertama: Riset → Buat Posting → Siap Salin."
+        description="Kemajuan dan langkah berikutnya."
       />
 
       <BilahAlur />
 
       <RingkasanDashboard />
-
-      <PintasanIklan />
 
       <PengingatCadangan />
 

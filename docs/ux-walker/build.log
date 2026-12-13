@@ -1,0 +1,96 @@
+▲ Next.js 16.4.3 (webpack)
+- Environments: .env.local
+✓ Running next.config.ts took 1310ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.0min
+  Running TypeScript ...
+  Finished TypeScript in 50s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/73) ...
+  Generating static pages using 1 worker (18/73) 
+  Generating static pages using 1 worker (36/73) 
+  Generating static pages using 1 worker (54/73) 
+✓ Generating static pages using 1 worker (73/73) in 39.4s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /akun
+├ ƒ /analitik
+├ ƒ /antrian
+├ ƒ /api/ab-hook
+├ ƒ /api/ai-provider
+├ ƒ /api/ai-provider/activate
+├ ƒ /api/ai-provider/test
+├ ƒ /api/ai/analisa-gaya
+├ ƒ /api/ai/bedah-postingan
+├ ƒ /api/ai/kesehatan
+├ ƒ /api/ai/utas-panjang
+├ ƒ /api/ai/varian-balasan
+├ ƒ /api/akun
+├ ƒ /api/analisis
+├ ƒ /api/audience
+├ ƒ /api/audience/peluang
+├ ƒ /api/battle
+├ ƒ /api/biaya
+├ ƒ /api/carousel
+├ ƒ /api/foto
+├ ƒ /api/generate
+├ ƒ /api/ghostwriter
+├ ƒ /api/ide
+├ ƒ /api/ide-masalah
+├ ƒ /api/kembaran-jujur
+├ ƒ /api/konten
+├ ƒ /api/lab-uji
+├ ƒ /api/lawan-bots
+├ ƒ /api/marketing/iklan-meta
+├ ƒ /api/marketing/landing-page
+├ ƒ /api/mirror
+├ ƒ /api/naskah-video
+├ ƒ /api/nyanyian
+├ ƒ /api/paralel
+├ ƒ /api/penawaran/ambil-meta
+├ ƒ /api/posting/ketersediaan
+├ ƒ /api/posting/kirim
+├ ƒ /api/riset/review-pasar
+├ ƒ /api/serial-30-hari
+├ ƒ /api/serial-7-hari
+├ ƒ /api/threads/authorize
+├ ƒ /api/threads/batalkan-semua
+├ ƒ /api/threads/jadwalkan
+├ ƒ /api/threads/proses-jadwal
+├ ƒ /api/threads/putus
+├ ƒ /api/threads/status
+├ ƒ /auth/callback
+├ ƒ /auth/threads/callback
+├ ƒ /batch
+├ ƒ /biaya
+├ ƒ /branding
+├ ƒ /cari
+├ ƒ /fokus
+├ ƒ /impor
+├ ƒ /kalender
+├ ƒ /katalog
+├ ƒ /konten
+├ ƒ /lab
+├ ƒ /link
+├ ○ /manifest.webmanifest
+├ ○ /masuk
+├ ƒ /pengaturan
+├ ƒ /posting/baru
+├ ƒ /rencana
+├ ƒ /riset
+├ ƒ /riwayat
+├ ƒ /siap-copas
+├ ƒ /template
+└ ƒ /video
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -17,6 +17,20 @@ const inputClass =
 
 export function AiProviderManager() {
   const [list, setList] = useState<Provider[]>([]);
+  // Preset (ux-flow 051): pemula tidak perlu tahu baseUrl dan nama model.
+  // Sumber: docs resmi masing-masing (Gemini: ai.google.dev/gemini-api/docs/openai
+  // — endpoint OpenAI-compat; DeepSeek/OpenAI/OpenRouter: endpoint standar).
+  const PRESET = [
+    { nama: "DeepSeek", baseUrl: "https://api.deepseek.com", model: "deepseek-chat" },
+    { nama: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+    {
+      nama: "Google Gemini",
+      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/",
+      model: "gemini-3.8-flash",
+    },
+    { nama: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
+  ] as const;
+
   const [nama, setNama] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
   const [model, setModel] = useState("");
@@ -240,6 +254,30 @@ export function AiProviderManager() {
       ) : null}
 
       <div className="mt-4 space-y-2 border-t border-surface-border pt-4">
+        <p className="text-meta text-muted-foreground">
+          Pakai salah satu ini? Klik — nama, alamat, dan model terisi sendiri. Tinggal tempel kunci.
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {PRESET.map((pr) => (
+            <button
+              key={pr.nama}
+              type="button"
+              onClick={() => {
+                setNama(pr.nama);
+                setBaseUrl(pr.baseUrl);
+                setModel(pr.model);
+                setGalat(null);
+              }}
+              className={
+                nama === pr.nama
+                  ? "border border-primary px-2 py-1 text-meta text-primary"
+                  : "border border-surface-border px-2 py-1 text-meta hover:bg-muted"
+              }
+            >
+              {pr.nama}
+            </button>
+          ))}
+        </div>
         <input value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Nama provider" className={inputClass} />
         <input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="Base URL (https://...)" className={inputClass} />
         <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Model" className={inputClass} />

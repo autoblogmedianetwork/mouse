@@ -127,8 +127,8 @@ function Kartu({
           ) : null;
         })()}
         {balasan ? (
-          <button type="button" className={tombol} onClick={() => salin(balasan, "Balasan afiliasi")}>
-            Salin balasan (link)
+          <button type="button" className={tombol} onClick={() => salin(balasan, "Balasan komentar")}>
+            Salin balasan komentar (link)
           </button>
         ) : null}
         {!cadangan ? (
