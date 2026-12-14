@@ -36,6 +36,10 @@ export function FormKataSandi({
   const [email, setEmail] = useState("");
   const [sandi, setSandi] = useState("");
   const [ulangi, setUlangi] = useState("");
+  // Pratinjau kata sandi (keluhan pemilik: sering salah ketik tanpa bisa
+  // melihat isinya). Dua tombol terpisah supaya tiap kolom jelas sendiri.
+  const [lihatSandi, setLihatSandi] = useState(false);
+  const [lihatUlangi, setLihatUlangi] = useState(false);
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const [pesan, setPesan] = useState<string | null>(null);
@@ -135,16 +139,28 @@ export function FormKataSandi({
         <label htmlFor="ks-sandi" className={`${mikro} mb-2 block`}>
           &lt; {mode === "masuk" ? "KATA SANDI" : "KATA SANDI BARU"} &gt;
         </label>
-        <input
-          id="ks-sandi"
-          type="password"
-          autoComplete={mode === "masuk" ? "current-password" : "new-password"}
-          className={FIELD_CLASS}
-          placeholder="MINIMAL 8 KARAKTER, HURUF + ANGKA"
-          value={sandi}
-          onChange={(e) => setSandi(e.target.value)}
-          disabled={sibuk}
-        />
+        <div className="flex items-stretch gap-2">
+          <input
+            id="ks-sandi"
+            type={lihatSandi ? "text" : "password"}
+            autoComplete={mode === "masuk" ? "current-password" : "new-password"}
+            className={`${FIELD_CLASS} flex-1`}
+            placeholder="MINIMAL 8 KARAKTER, HURUF + ANGKA"
+            value={sandi}
+            onChange={(e) => setSandi(e.target.value)}
+            disabled={sibuk}
+          />
+          <button
+            type="button"
+            onClick={() => setLihatSandi((v) => !v)}
+            aria-pressed={lihatSandi}
+            aria-label={lihatSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+            disabled={sibuk}
+            className="shrink-0 self-stretch border-2 border-foreground px-3 font-mono text-meta uppercase tracking-meta hover:bg-muted disabled:opacity-60"
+          >
+            {lihatSandi ? "Sembunyi" : "Lihat"}
+          </button>
+        </div>
       </div>
 
       {mode === "atur" ? (
@@ -152,15 +168,27 @@ export function FormKataSandi({
           <label htmlFor="ks-ulangi" className={`${mikro} mb-2 block`}>
             &lt; ULANGI KATA SANDI &gt;
           </label>
-          <input
-            id="ks-ulangi"
-            type="password"
-            autoComplete="new-password"
-            className={FIELD_CLASS}
-            value={ulangi}
-            onChange={(e) => setUlangi(e.target.value)}
-            disabled={sibuk}
-          />
+          <div className="flex items-stretch gap-2">
+            <input
+              id="ks-ulangi"
+              type={lihatUlangi ? "text" : "password"}
+              autoComplete="new-password"
+              className={`${FIELD_CLASS} flex-1`}
+              value={ulangi}
+              onChange={(e) => setUlangi(e.target.value)}
+              disabled={sibuk}
+            />
+            <button
+              type="button"
+              onClick={() => setLihatUlangi((v) => !v)}
+              aria-pressed={lihatUlangi}
+              aria-label={lihatUlangi ? "Sembunyikan ulangan kata sandi" : "Tampilkan ulangan kata sandi"}
+              disabled={sibuk}
+              className="shrink-0 self-stretch border-2 border-foreground px-3 font-mono text-meta uppercase tracking-meta hover:bg-muted disabled:opacity-60"
+            >
+              {lihatUlangi ? "Sembunyi" : "Lihat"}
+            </button>
+          </div>
         </div>
       ) : null}
 
