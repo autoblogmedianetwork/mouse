@@ -38,7 +38,8 @@ describe("service worker PWA", () => {
   });
 
   it("versi cache sudah dinaikkan supaya cache lama terbuang", () => {
-    expect(sw).toContain('"heaviliate-v2"');
+    // v3: bump setelah gelombang perbaikan ux (naikkan lagi saat perlu).
+    expect(sw).toContain('"heaviliate-v3"');
   });
 
   it("offline.html berisi pesan Indonesia dan tombol coba lagi", () => {
