@@ -14,7 +14,7 @@
  * cache dengan nama lama dihapus sehingga pengguna tidak tertahan di versi
  * lama selamanya.
  */
-const VERSI = "heaviliate-v2";
+const VERSI = "heaviliate-v3";
 const CACHE_ASET = `${VERSI}-aset`;
 const CACHE_HALAMAN = `${VERSI}-halaman`;
 const OFFLINE_URL = "/offline.html";
